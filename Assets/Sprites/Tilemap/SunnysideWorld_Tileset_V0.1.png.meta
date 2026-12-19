@@ -1906,7 +1906,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SunnysideWorld_Tileset_V0.1_72
+      name: Pez
       rect:
         serializedVersion: 2
         x: 16
@@ -2010,6 +2010,7 @@ TextureImporter:
       Hueco: -2212438330974447214
       HuecoConPlanta: 1472275286
       Maceta: -3478798325191866620
+      Pez: 9098171514267361273
       Recolector: -6726923103650734327
       SunnysideWorld_Tileset_V0.1_0: -9024284549726575627
       SunnysideWorld_Tileset_V0.1_1: -6138366386777967578
@@ -2078,7 +2079,6 @@ TextureImporter:
       SunnysideWorld_Tileset_V0.1_7: -5387103000464491104
       SunnysideWorld_Tileset_V0.1_70: -9211084763081024274
       SunnysideWorld_Tileset_V0.1_71: -2690341411160389653
-      SunnysideWorld_Tileset_V0.1_72: 9098171514267361273
       SunnysideWorld_Tileset_V0.1_73: -1028490621525329164
       SunnysideWorld_Tileset_V0.1_74: 1725640698588963250
       SunnysideWorld_Tileset_V0.1_8: 3480877028203309643

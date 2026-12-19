@@ -4,50 +4,41 @@
 //---------------------------------------------------------
 
 // Añadir aquí el resto de directivas using
-using System.Diagnostics.CodeAnalysis;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 
 
 /// <summary>
 /// Descripción de qué es y para qué sirve
 /// </summary>
-public class Item : MonoBehaviour
+public class FurnacePlacePlayer : MonoBehaviour
 {
     // ---- ATRIBUTOS DEL INSPECTOR ----
     #region Atributos del Inspector (serialized fields)
     // Documentar cada atributo que aparece aquí.
     // Los atributos públicos y de inspector en formato PascalCase
-    [SerializeField] private Type tipo;
-    [SerializeField] private TipoPlantas tipoPlanta; 
-    [SerializeField] private float NutritionalValue;
+    [SerializeField] private int Place;
+    [SerializeField] private Furnace furnace;
     #endregion
-    
+
     // ---- ATRIBUTOS PRIVADOS ----
     #region Atributos Privados (private fields)
     // Documentar cada atributo que aparece aquí.
     // Los atributos privados en formato _camelCase
-    private enum TipoPlantas
-    {
-        Fresas,Patatas,Puerros
-    }
-    private enum Type
-    {
-        Logs,Seeds,Food
-    }
+    private Image _sprite;
     #endregion
-    
+
     // ---- MÉTODOS DE MONOBEHAVIOUR ----
     #region Métodos de MonoBehaviour
-    
+
     /// <summary>
     /// Start is called on the frame when a script is enabled just before 
     /// any of the Update methods are called the first time.
     /// </summary>
     void Start()
     {
-        
+        _sprite = this.GetComponent<Image>();
     }
 
     /// <summary>
@@ -55,7 +46,16 @@ public class Item : MonoBehaviour
     /// </summary>
     void Update()
     {
-        
+        bool hasItem = furnace.PlayerHasItem(Place);
+        if (hasItem)
+        {
+            _sprite.enabled = true;
+            _sprite.sprite = furnace.GetItemPlayer(Place);
+        }
+        else
+        {
+            _sprite.enabled = false;
+        }
     }
 
     #endregion
@@ -64,32 +64,7 @@ public class Item : MonoBehaviour
     #region Métodos públicos
     // Documentar cada método que aparece aquí con ///<summary>
     // Estos métodos se nombren en formato PascalCase
-    public bool Consum()
-    {
-        return tipo == Type.Food;
-    }
-    public float GetNutritionalValue()
-    {
-        return NutritionalValue;
-    }
-    public bool Seeds()
-    {
-        return tipo ==  Type.Seeds;
-    }
-    public bool Wood()
-    {
-        return tipo == Type.Logs;
-    }
-    public int GetTipo()
-    {
-        switch (tipoPlanta)
-        {
-            case TipoPlantas.Fresas: return 1;break;
-            case TipoPlantas.Puerros: return 2;break;
-            case TipoPlantas.Patatas: return 3;break;
-        }
-        return 0;
-    }
+
     #endregion
     
     // ---- MÉTODOS PRIVADOS ----
@@ -99,5 +74,5 @@ public class Item : MonoBehaviour
 
     #endregion   
 
-} // class Item 
+} // class FurnacePlacePlayer 
 // namespace

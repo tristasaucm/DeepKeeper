@@ -2507,6 +2507,16 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: 5, y: 5, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 242
+      m_TileSpriteIndex: 242
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741826
   m_AnimatedTiles: {}
   m_TileAssetArray:
   - m_RefCount: 1
@@ -2993,6 +3003,8 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 8f77292a6e7ed2d4699bdfd880ce0ab8, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: a39cdbb8ba92c9f42a0e0c50cc09539f, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 690c8ea1115d2d6408d99996ae6397d0, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 1
     m_Data: {fileID: 5441223297315994465, guid: bc8b2ce22b5feb540be23f725abe18ac, type: 3}
@@ -3478,8 +3490,10 @@ Tilemap:
     m_Data: {fileID: -118754564728423017, guid: d97f31388fb3c1a42b56366b4c7f8509, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 690139530217709076, guid: d97f31388fb3c1a42b56366b4c7f8509, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 1506889316, guid: bc8b2ce22b5feb540be23f725abe18ac, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 242
+  - m_RefCount: 243
     m_Data:
       e00: 1
       e01: 0
@@ -3498,13 +3512,13 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 242
+  - m_RefCount: 243
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Origin: {x: -5, y: -11, z: 0}
-  m_Size: {x: 18, y: 16, z: 1}
+  m_Size: {x: 18, y: 17, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -3576,7 +3590,7 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
---- !u!114 &1016535976554487006
+--- !u!114 &4907502890654187110
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

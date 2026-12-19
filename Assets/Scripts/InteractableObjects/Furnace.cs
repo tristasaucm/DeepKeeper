@@ -6,6 +6,7 @@
 // Añadir aquí el resto de directivas using
 using UnityEngine;
 using UnityEngine.EventSystems;
+using static UnityEditor.PlayerSettings;
 
 
 
@@ -31,7 +32,9 @@ public class Furnace : MonoBehaviour
     private PlayerMovement _player;
     private Inventory Player;
     private Item _itemToPick;
-    private int _currentPos;
+    private Burnable _burnable;
+    private bool _itemToburn;
+    private bool _burn;
     private Transform _objetsTransform;
     #endregion
 
@@ -44,9 +47,10 @@ public class Furnace : MonoBehaviour
     /// </summary>
     void Start()
     {
-        _bag = new Item[2];
-        _objetsBag = new GameObject[2];
-        _currentPos = 0;
+        _bag = new Item[3];
+        _objetsBag = new GameObject[3];
+        _itemToburn = false;
+        _burn = false;
         PanelFurnace.SetActive(false);
     }
 
@@ -66,7 +70,7 @@ public class Furnace : MonoBehaviour
                 Destroy(gameObject);
             }
         }
-        if (HasItem(0))
+        if (HasItem(0) && HasItem(1))
         {
             Burn();
         }
@@ -100,30 +104,51 @@ public class Furnace : MonoBehaviour
     }
     public void AddItem(int pos)
     {
-        if (_currentPos < _bag.Length)
+        if (!_burn || !_itemToburn)
         {
             
+            //Mirar si es un objeto que se puede meter
             GameObject item = Player.AddItemToChess(pos);
            
 
             if (item)
             {
+
                 _itemToPick = item.GetComponent<Item>();
+                _burnable = item.GetComponent<Burnable>();
                 //Miramos de que tipo es para ponerlo arriba o abajo
-               if(_itemToPick.Wood())
+                if(!_itemToPick.Wood() && !_burnable)
+                {
+                    Player.pickItem(item);
+                }
+                if(_itemToPick.Wood() && _burn)
+                {
+                    Player.pickItem(item);
+                }
+                if(_itemToburn && _burnable)
                 {
 
+                    Player.pickItem(item);
                 }
-                else
+               if(_itemToPick.Wood() && !_burn)
                 {
-
-                }
                     //Añadimos el item al array
-                    _bag[_currentPos] = _itemToPick;
-                //guardamos en el array de objetos y lo desactivamos
-                _objetsBag[_currentPos] = item;
-                _objetsBag[_currentPos].SetActive(false);
-                _currentPos++;
+                    _bag[0] = _itemToPick;
+                    //guardamos en el array de objetos y lo desactivamos
+                    _objetsBag[0] = item;
+                    _objetsBag[0].SetActive(false);
+                    _burn = true;
+                }
+                else if(!_itemToburn && _burnable)
+                {
+                    //Añadimos el item al array
+                    _bag[1] = _itemToPick;
+                    //guardamos en el array de objetos y lo desactivamos
+                    _objetsBag[1] = item;
+                    _objetsBag[1].SetActive(false);
+                    _itemToburn = true;
+                }
+                   
             }
 
 
@@ -136,17 +161,20 @@ public class Furnace : MonoBehaviour
         {
             if (Player.pickItem(_objetsBag[pos]))
             {
-                //Si lo recoge lo borramos
-                for (int i = pos; i < _bag.Length - 1; i++)
+                if(pos == 0)
                 {
-                    //Movemos todos uno a la izquierda
-                    _bag[i] = _bag[i + 1];
-                    _objetsBag[i] = _objetsBag[i + 1];
+                    _bag[pos] = null;
+                    _objetsBag[pos] = null;
+                    _burn = false;
                 }
-                _bag[_bag.Length - 1] = null;
-                _objetsBag[_objetsBag.Length - 1] = null;
-                _currentPos--;
+                else
+                {
+                    _bag[pos] = null;
+                    _objetsBag[pos] = null;
+                    _itemToburn = false;
+                }
             }
+            
         }
     }
     #endregion
@@ -199,7 +227,6 @@ public class Furnace : MonoBehaviour
 
             _bag[_bag.Length - 1] = null;
             _objetsBag[_objetsBag.Length - 1] = null;
-            _currentPos--;
             _objetsTransform = temp.GetComponent<Transform>();
             Vector3 position = this.transform.position;
             _objetsTransform.position = position;
@@ -211,7 +238,24 @@ public class Furnace : MonoBehaviour
     }
     private void Burn()
     {
+        Burnable burn = _objetsBag[1].GetComponent<Burnable>();
+        if (!burn.IsBurn())
+        {
+            burn.burn();
+            GameObject temp = _objetsBag[1];
+            Item itemTemp = _bag[1];
+            _bag[1] = null;
+            _objetsBag[1] = null;
+            _bag[0] = null;
+            _objetsBag[0] = null;
 
+            //Cambiando a posicion salida
+            Debug.Log("salida");
+            _bag[2] = itemTemp;
+            _objetsBag[2] = temp;
+            _burn = false;
+        }
+     
     }
     #endregion
 

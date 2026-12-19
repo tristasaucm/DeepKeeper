@@ -65,6 +65,10 @@ public class Inventory : MonoBehaviour
     #region Métodos públicos
     // Documentar cada método que aparece aquí con ///<summary>
     // Estos métodos se nombren en formato PascalCase
+    /// <summary>
+    /// Suelta un objeto del inventario si no se trata de comida sino se lo come
+    /// </summary>
+    /// <param name="pos"></param>
     public void DropItem(int pos)
     {
         if (_bag[pos] != null)
@@ -80,20 +84,11 @@ public class Inventory : MonoBehaviour
                 _objetsBag[i] = _objetsBag[i + 1];
             }
             //Vaciamos la ultima posicion para evitar duplicados
-            if(itemTemp.Consum())
+            _bag[_bag.Length - 1] = null;
+            _objetsBag[_objetsBag.Length - 1] = null;
+            _currentPos--;
+            if (!Consum(temp))
             {
-
-                _eating.EatFood(itemTemp.GetNutritionalValue());
-                _bag[_bag.Length - 1] = null;
-                _objetsBag[_objetsBag.Length - 1] = null;
-                _currentPos--;
-                Destroy(temp);
-            }
-            else
-            {
-                _bag[_bag.Length - 1] = null;
-                _objetsBag[_objetsBag.Length - 1] = null;
-                _currentPos--;
                 _objetTransform = temp.GetComponent<Transform>();
                 Vector3 position = this.transform.position;
                 position.x += 2;
@@ -106,6 +101,11 @@ public class Inventory : MonoBehaviour
        
 
     }
+    /// <summary>
+    /// Añade un objeto a un cofre o a un sitio con huecos
+    /// </summary>
+    /// <param name="pos">posicion del objeto que quieres</param>
+    /// <returns></returns>
     public GameObject AddItemToChess(int pos)
     {
         if (_bag[pos] != null)
@@ -126,6 +126,11 @@ public class Inventory : MonoBehaviour
         return null;
         
     }
+    /// <summary>
+    /// Obtiene el sprite del objeto que quieres
+    /// </summary>
+    /// <param name="pos"></param>
+    /// <returns></returns>
     public Sprite GetItem(int pos)
     {
         SpriteRenderer item = _objetsBag[pos].GetComponent<SpriteRenderer>();
@@ -176,7 +181,7 @@ public class Inventory : MonoBehaviour
     }
     public int TypePlant(int num)
     {
-        return _bag[num].GetTipo();
+        return _bag[num].GetComponent<Seeds>().GetTipo();
     }
     public void UseSeed(int pos)
     {
@@ -192,14 +197,7 @@ public class Inventory : MonoBehaviour
                 _bag[i] = _bag[i + 1];
                 _objetsBag[i] = _objetsBag[i + 1];
             }
-            if (itemTemp.Seeds())
-            {
-                Debug.Log("destruyendo semilla");
-                _bag[_bag.Length - 1] = null;
-                _objetsBag[_objetsBag.Length - 1] = null;
-                _currentPos--;
-                Destroy(temp);
-            }
+            Seed(temp);
         }
     }
     public void UseWood(int pos)
@@ -264,6 +262,35 @@ public class Inventory : MonoBehaviour
         {
             pickItem(list[i]);
         }
+    }
+    private bool Consum(GameObject temp)
+    {
+        Food food = temp.GetComponent<Food>();
+        //Miramos que sea comida
+        if (food)
+        {
+            _eating.EatFood(food.Consum());
+            Destroy(temp);
+            return true;
+        }else
+        {
+            return false;
+        }
+
+    }
+    private void Seed(GameObject temp)
+    {
+
+        Seeds seed = temp.GetComponent<Seeds>();
+        //Miramos que sea comida
+        if (seed)
+        {
+            _bag[_bag.Length - 1] = null;
+            _objetsBag[_objetsBag.Length - 1] = null;
+            _currentPos--;
+            Destroy(temp);
+        }
+      
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {

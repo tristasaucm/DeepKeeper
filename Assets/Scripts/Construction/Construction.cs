@@ -141,7 +141,7 @@ public class Construction : MonoBehaviour
         //Miramos si tenemos materiales
         int wood = Player.HasWood();
         //Color del preview
-        if (_tilemap.HasTile(CellPos) && -1 != wood)
+        if (_tilemap.HasTile(CellPos) || -1 == wood)
         {
             _previewColor.color = Color.red;
         }

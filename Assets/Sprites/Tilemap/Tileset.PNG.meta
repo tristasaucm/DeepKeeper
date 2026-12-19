@@ -1268,7 +1268,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_58
+      name: CornerLU
       rect:
         serializedVersion: 2
         x: 0
@@ -1290,7 +1290,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_59
+      name: latUp
       rect:
         serializedVersion: 2
         x: 16
@@ -1312,7 +1312,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_60
+      name: CornerRUp
       rect:
         serializedVersion: 2
         x: 32
@@ -1466,7 +1466,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_70
+      name: latLeft
       rect:
         serializedVersion: 2
         x: 0
@@ -1510,7 +1510,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_72
+      name: latRight
       rect:
         serializedVersion: 2
         x: 32
@@ -1576,7 +1576,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_75
+      name: CornerExtLU
       rect:
         serializedVersion: 2
         x: 80
@@ -1598,7 +1598,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_76
+      name: CornerExtRU
       rect:
         serializedVersion: 2
         x: 96
@@ -1664,7 +1664,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_82
+      name: CornerLD
       rect:
         serializedVersion: 2
         x: 0
@@ -1686,7 +1686,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_83
+      name: latDown
       rect:
         serializedVersion: 2
         x: 16
@@ -1708,7 +1708,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_84
+      name: CornerRD
       rect:
         serializedVersion: 2
         x: 32
@@ -1774,7 +1774,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_87
+      name: CornerExtLD
       rect:
         serializedVersion: 2
         x: 80
@@ -1796,7 +1796,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_88
+      name: CornerExtRD
       rect:
         serializedVersion: 2
         x: 96
@@ -2610,7 +2610,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_139
+      name: Grass
       rect:
         serializedVersion: 2
         x: 112
@@ -3160,7 +3160,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_164
+      name: piedra
       rect:
         serializedVersion: 2
         x: 80
@@ -3314,7 +3314,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_171
+      name: planta
       rect:
         serializedVersion: 2
         x: 48
@@ -3336,7 +3336,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_172
+      name: Arbusto
       rect:
         serializedVersion: 2
         x: 64
@@ -5228,7 +5228,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_79
+      name: Palmera
       rect:
         serializedVersion: 2
         x: 147
@@ -5250,7 +5250,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tileset_43
+      name: Arbol
       rect:
         serializedVersion: 2
         x: 151
@@ -5271,6 +5271,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: miniIsla
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 294
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35923acd983f8644fbdb8fa712ac7135
+      internalID: 1506889316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -5285,7 +5307,19 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Arbol: 964159201
+      Arbusto: 2078896719
       Cofre: -972149000
+      CornerExtLD: 472181059
+      CornerExtLU: 69426702
+      CornerExtRD: -1658745299
+      CornerExtRU: -1846618112
+      CornerLD: -1743752851
+      CornerLU: -1949187399
+      CornerRD: -2077855471
+      CornerRUp: -1729713770
+      Grass: -1376036481
+      Palmera: 357619647
       Tileset_0: 5441223297315994465
       Tileset_1: -3309781605116015348
       Tileset_10: -1842481854
@@ -5331,7 +5365,6 @@ TextureImporter:
       Tileset_136: 732851025
       Tileset_137: 1304406354
       Tileset_138: -651951018
-      Tileset_139: -1376036481
       Tileset_14: 1726453723
       Tileset_140: -1956225197
       Tileset_141: -959876121
@@ -5359,7 +5392,6 @@ TextureImporter:
       Tileset_161: -1629090228
       Tileset_162: -2093484704
       Tileset_163: 1066703630
-      Tileset_164: 1839863905
       Tileset_165: -849377936
       Tileset_166: -498809233
       Tileset_167: -456611259
@@ -5367,8 +5399,6 @@ TextureImporter:
       Tileset_169: -1064179944
       Tileset_17: 402619812
       Tileset_170: -931206118
-      Tileset_171: 1829719269
-      Tileset_172: 2078896719
       Tileset_173: -2134789601
       Tileset_174: 637102199
       Tileset_175: -197395407
@@ -5479,8 +5509,6 @@ TextureImporter:
       Tileset_40: -1888217865
       Tileset_41: 1050936285
       Tileset_42: 1593059396
-      Tileset_43: 964159201
-      Tileset_44: 1540055870
       Tileset_45: -83004995
       Tileset_46: 2027274480
       Tileset_47: 674073505
@@ -5495,10 +5523,7 @@ TextureImporter:
       Tileset_55: 1699090647
       Tileset_56: 1371292051
       Tileset_57: 1629948071
-      Tileset_58: -1949187399
-      Tileset_59: -1309796810
       Tileset_6: -6056380807486736462
-      Tileset_60: -1729713770
       Tileset_61: 1604100111
       Tileset_62: 562298663
       Tileset_63: -776212597
@@ -5509,26 +5534,16 @@ TextureImporter:
       Tileset_68: 552988107
       Tileset_69: 1587659102
       Tileset_7: -8480404140891905064
-      Tileset_70: -1078265953
       Tileset_71: 826580930
-      Tileset_72: -1168199081
       Tileset_73: -2108454721
       Tileset_74: 1522423300
-      Tileset_75: 69426702
-      Tileset_76: -1846618112
       Tileset_77: -437953150
       Tileset_78: -1873181306
-      Tileset_79: 357619647
       Tileset_8: -72156938504300551
       Tileset_80: -215616262
       Tileset_81: -954009206
-      Tileset_82: -1743752851
-      Tileset_83: 1583433776
-      Tileset_84: -2077855471
       Tileset_85: 445669659
       Tileset_86: -1241177965
-      Tileset_87: 472181059
-      Tileset_88: -1658745299
       Tileset_89: 40127701
       Tileset_9: -748762599
       Tileset_90: -1384163520
@@ -5541,6 +5556,13 @@ TextureImporter:
       Tileset_97: 1947607484
       Tileset_98: -12126855
       Tileset_99: 407729869
+      latDown: 1583433776
+      latLeft: -1078265953
+      latRight: -1168199081
+      latUp: -1309796810
+      miniIsla: 1540055870
+      piedra: 1839863905
+      planta: 1829719269
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

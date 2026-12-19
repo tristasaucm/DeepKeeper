@@ -4,6 +4,7 @@
 //---------------------------------------------------------
 
 // Añadir aquí el resto de directivas using
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
@@ -21,11 +22,11 @@ public class ConstructionRaft : MonoBehaviour
     // Documentar cada atributo que aparece aquí.
     // Los atributos públicos y de inspector en formato PascalCase
     [SerializeField] private TileBase Tile;
-    [SerializeField] private GameObject WaterRecolector;
-    [SerializeField] private GameObject Chest;
+    [SerializeField] private GameObject[] objets;
     [SerializeField] private Tilemap TilemapBalsa;
     [SerializeField] private GameObject Preview;
     [SerializeField] private Tilemap Cultivos;
+    [SerializeField] private Sprite maceta;
     [SerializeField] private LayerMask capaDefault;
     #endregion
 
@@ -50,6 +51,7 @@ public class ConstructionRaft : MonoBehaviour
     /// </summary>
     private bool _construct;
     private int _current = 0;
+    private int max;
     #endregion
 
     // ---- MÉTODOS DE MONOBEHAVIOUR ----
@@ -66,6 +68,7 @@ public class ConstructionRaft : MonoBehaviour
         _previewColor = Preview.GetComponent<SpriteRenderer>();
         _construct = false;
         Preview.SetActive(false);
+        max = objets.Length;
     }
 
     /// <summary>
@@ -85,20 +88,30 @@ public class ConstructionRaft : MonoBehaviour
             Construct();
             if (InputManager.Instance.PreviousWasPressedThisFrame())
             {
+               
                 _current--;
                 if(_current < 0)
                 {
-                    _current = 2;
+                    _current = max;
                 }
             }
             else if (InputManager.Instance.NextWasPressedThisFrame())
             {
                 _current++;
-                if (_current > 2)
+                if (_current > max)
                 {
                     _current = 0;
                 }
             }
+            if(_current < max)
+            {
+                _previewColor.sprite = objets[_current].GetComponent<SpriteRenderer>().sprite;
+            }
+            else
+            {
+                _previewColor.sprite = maceta;
+            }
+          
         }
         else
         {
@@ -116,7 +129,7 @@ public class ConstructionRaft : MonoBehaviour
 
     public void Activate()
     {
-        _construct = !_construct;
+        _construct = true;
         Preview.SetActive(_construct);
     }
     public void Desactivate()
@@ -144,21 +157,23 @@ public class ConstructionRaft : MonoBehaviour
         Vector3 centro = _tilemap.GetCellCenterWorld(CellPos);
         if (TilemapBalsa.HasTile(CellPos)&& Physics2D.OverlapPoint(centro, capaDefault) == null)
         {
-            _previewColor.color = Color.red;
+            _previewColor.color = Color.white;
         }
         else
         {
-            _previewColor.color = Color.white;
+            _previewColor.color = Color.red;
         }
         if (InputManager.Instance.PlaceWasPressedThisFrame() && Physics2D.OverlapPoint(centro, capaDefault) == null)
         {
             if (!_tilemap.HasTile(CellPos) && TilemapBalsa.HasTile(CellPos) &&!EventSystem.current.IsPointerOverGameObject())
             {
-                switch (_current)
+                if(_current == max)
                 {
-                    case 0: _tilemap.SetTile(CellPos, Tile);break;
-                    case 1: Instantiate(WaterRecolector, centro, Quaternion.identity); break;
-                    case 2: Instantiate(Chest, centro, Quaternion.identity); break;
+                    _tilemap.SetTile(CellPos, Tile);
+                }
+                else
+                {
+                    Instantiate(objets[_current], centro, Quaternion.identity);
                 }
                 
                 //Gastamos recursos 
